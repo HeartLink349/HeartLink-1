@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "توتي",
+  "short_name": "توتي",
+  "description": "هدية عيد ميلاد رقمية مميزة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a001a",
+  "theme_color": "#4a004a",
+  "icons": [
+    {
+      "src": "/icons/totty-gift.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

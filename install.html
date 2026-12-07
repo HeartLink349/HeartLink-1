@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#260026">
+  <meta name="description" content="ثبّت توتي على هاتفك واستمتع بتجربة الهدية بسهولة.">
+  <title>تثبيت توتي</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/totty-gift.svg" type="image/svg+xml">
+  <style>
+    :root{color-scheme:dark;--pink:#ff69b4;--violet:#d000bd;--gold:#ffd978}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;padding:28px 18px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0%,#65105e 0%,#32002f 43%,#160016 100%);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+    .wrap{width:min(100%,440px);text-align:center}
+    .card{padding:30px 23px 25px;border:1px solid #ffffff25;border-radius:30px;background:#ffffff0d;box-shadow:0 24px 80px #0007;backdrop-filter:blur(16px)}
+    .logo{width:106px;height:106px;margin:0 auto 17px;border-radius:27px;box-shadow:0 12px 38px #ff39c044}
+    h1{font-size:2rem;margin:0 0 8px;font-weight:900}
+    .sub{margin:0 auto 24px;line-height:1.9;color:#f5dff1;font-size:.98rem}
+    .install{width:100%;border:0;border-radius:16px;padding:16px 18px;background:linear-gradient(120deg,#ff83c5,#d000bd);color:#fff;font-size:1.08rem;font-weight:900;cursor:pointer;box-shadow:0 9px 28px #d000bd55}
+    .install:disabled{opacity:.65;cursor:default}
+    .status{min-height:28px;margin:14px 0 7px;color:#ffe5f6;font-size:.9rem;line-height:1.7}
+    .steps{margin:22px 0 0;text-align:right;padding:17px 18px;border-radius:18px;background:#00000020;border:1px solid #ffffff12}
+    .steps h2{font-size:1rem;margin:0 0 12px;color:var(--gold)}
+    .step{display:flex;gap:11px;align-items:flex-start;margin:11px 0;color:#f8eaf5;font-size:.9rem;line-height:1.8}
+    .num{flex:0 0 25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#ffffff1c;color:#ffd5ed;font-weight:800}
+    .links{display:flex;justify-content:center;gap:18px;margin-top:21px;flex-wrap:wrap}
+    a{color:#ffd3ed;text-decoration:none;font-size:.9rem}
+    a:hover{text-decoration:underline}
+    .foot{margin:17px 0 0;color:#ffffff78;font-size:.78rem}
+    @media(min-width:600px){body{padding:40px}.card{padding:36px 30px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <img class="logo" src="/icons/totty-gift.svg" alt="أيقونة توتي">
+      <h1>توتي</h1>
+      <p class="sub">خلي هديتك أقرب ليك.<br>ثبّت توتي على موبايلك وافتحها في أي وقت من الشاشة الرئيسية.</p>
+      <button class="install" id="installBtn" type="button">تثبيت تطبيق توتي</button>
+      <p class="status" id="status" aria-live="polite">اضغط على الزر لبدء التثبيت.</p>
+      <div class="steps">
+        <h2>لو زر التثبيت مش ظاهر</h2>
+        <div class="step"><span class="num">1</span><span>افتح الصفحة من متصفح Chrome أو Safari، وليس من متصفح داخل تطبيق آخر.</span></div>
+        <div class="step"><span class="num">2</span><span>على Android: افتح قائمة المتصفح ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</span></div>
+        <div class="step"><span class="num">3</span><span>على iPhone: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية».</span></div>
+      </div>
+      <div class="links">
+        <a href="/">فتح موقع توتي</a>
+        <a href="/manifest.webmanifest">ملف التطبيق</a>
+      </div>
+    </section>
+    <p class="foot">توتي · هدية رقمية بطريقتك</p>
+  </main>
+  <script>
+    let installPrompt = null;
+    const button = document.getElementById('installBtn');
+    const status = document.getElementById('status');
+
+    function isInstalled(){
+      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    }
+
+    if (isInstalled()) {
+      status.textContent = 'تطبيق توتي مثبت بالفعل على جهازك.';
+      button.textContent = 'التطبيق مثبت';
+      button.disabled = true;
+    }
+
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      installPrompt = event;
+      button.hidden = false;
+      status.textContent = 'تطبيق توتي جاهز للتثبيت على جهازك.';
+    });
+
+    button.addEventListener('click', async () => {
+      if (isInstalled()) {
+        status.textContent = 'تطبيق توتي مثبت بالفعل.';
+        return;
+      }
+      if (!installPrompt) {
+        status.textContent = 'لو لم تظهر نافذة التثبيت، افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
+        return;
+      }
+      installPrompt.prompt();
+      const choice = await installPrompt.userChoice;
+      status.textContent = choice.outcome === 'accepted' ? 'تم اختيار تثبيت توتي. أكمل الخطوات الظاهرة على جهازك.' : 'لم يتم التثبيت. يمكنك المحاولة مرة أخرى في أي وقت.';
+      installPrompt = null;
+    });
+
+    window.addEventListener('appinstalled', () => {
+      status.textContent = 'تم تثبيت توتي بنجاح. استمتع بالتجربة!';
+      button.textContent = 'تم التثبيت';
+      button.disabled = true;
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

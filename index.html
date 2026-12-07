@@ -742,6 +742,15 @@
             }
         }
     </style>
+
+    <meta name="theme-color" content="#4a004a">
+    <meta name="application-name" content="توتي">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="توتي">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" type="image/svg+xml" href="/icons/totty-gift.svg">
+    <link rel="apple-touch-icon" href="/icons/totty-gift.svg">
 </head>
 <body>
 
@@ -1214,5 +1223,15 @@
         window.addEventListener('resize', initHearts);
         initHearts(); drawHearts();
     </script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch((error) => {
+      console.warn('تعذر تسجيل Service Worker:', error);
+    });
+  });
+}
+</script>
 </body>
 </html>
